@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schüttelbox1</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <style>
+    :root {
+      --ball-gap: 8px;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 1rem 0 0.5rem 0;
+    }
+
+    #controls {
+      margin-top: 0.5rem;
+    }
+
+    #game {
+      display: flex;
+      gap: 1rem;
+      width: 95vw;
+      max-width: 900px;
+      height: 45vh;
+      max-height: 400px;
+      margin-top: 1rem;
+    }
+
+    .box {
+      flex: 1;
+      background: white;
+      border-radius: 16px;
+      padding: var(--ball-gap);
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-end;
+      justify-content: flex-start;
+      box-sizing: border-box;
+    }
+
+    /* exakt 5 Kugeln pro Reihe */
+    .ball {
+      width: calc((100% - (4 * var(--ball-gap))) / 5);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      margin-right: var(--ball-gap);
+      margin-top: var(--ball-gap);
+    }
+
+    .box .ball:nth-child(5n) {
+      margin-right: 0;
+    }
+
+    .blue { background: #2b6cff; }
+    .red  { background: #e53935; }
+
+    button, select {
+      margin: 1rem 0.5rem;
+      padding: 0.8rem 1.5rem;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 10px;
+    }
+
+    button {
+      background: #4caf50;
+      color: white;
+    }
+
+    button:active {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Schüttelbox1</h1>
+  <p>Wie kann man die Zahl zerlegen?</p>
+
+  <div id="controls">
+    <label>
+      Kugelanzahl:
+      <select id="ballCount" onchange="newRound()">
+        <option>5</option>
+        <option>6</option>
+        <option>7</option>
+        <option>8</option>
+        <option>9</option>
+        <option selected>10</option>
+        <option>11</option>
+        <option>12</option>
+        <option>13</option>
+        <option>14</option>
+        <option>15</option>
+      </select>
+    </label>
+  </div>
+
+  <div id="game">
+    <div id="left" class="box"></div>
+    <div id="right" class="box"></div>
+  </div>
+
+  <button onclick="newRound()">Neu mischen</button>
+
+  <script>
+    function newRound() {
+      const total = parseInt(document.getElementById("ballCount").value);
+      const leftBox = document.getElementById("left");
+      const rightBox = document.getElementById("right");
+
+      leftBox.innerHTML = "";
+      rightBox.innerHTML = "";
+
+      const leftCount = Math.floor(Math.random() * (total + 1));
+      const rightCount = total - leftCount;
+
+      for (let i = 0; i < leftCount; i++) {
+        const ball = document.createElement("div");
+        ball.className = "ball blue";
+        leftBox.appendChild(ball);
+      }
+
+      for (let i = 0; i < rightCount; i++) {
+        const ball = document.createElement("div");
+        ball.className = "ball red";
+        rightBox.appendChild(ball);
+      }
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+
+    newRound();
+  </script>
+</body>
+</html>
